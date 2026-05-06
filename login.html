@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | LaptopTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>document.documentElement.classList.add('auth-pending');</script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <img src="assets/logo.svg" alt="LaptopTrack logo" height="32" />
+      <nav class="nav" aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="history.html">History</a>
+  <a href="profile.html">Profile</a>
+  <a href="admin.html">Admin</a>
+  <a href="login.html">Login</a>
+  <a href="register.html">Register</a>
+</nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="auth-wrapper"><div class="card auth-card"><h1>Welcome Back</h1><p class="auth-subtitle">Sign in to manage borrowed laptops.</p><form class="auth-form" id="loginForm"><div><label for="email">Email</label><input id="email" type="email" placeholder="Email" required /></div><div><label for="password">Password</label><input id="password" type="password" placeholder="Password" required /></div><button id="loginBtn" class="button" type="submit">Login</button><p id="authMessage" class="alert info" aria-live="polite"></p></form><p class="auth-links">Need an account? <a href="register.html">Register</a></p></div></section>
+  </main>
+  <footer class="footer">LaptopTrack • WDD 330 Final Project</footer>
+  <script type="module" src="js/routeGuard.js"></script>
+  <script type="module" src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // IMPORTANT:
+    // Frontend-only checks (JS route guards, role checks in the browser) are NOT security boundaries.
+    // Firestore Security Rules are the real enforcement layer and must be deployed.
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function isAdmin() {
+      return signedIn() && userDoc(request.auth.uid).data.role == 'admin';
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // USERS
+    match /users/{uid} {
+      // Admin can read all users.
+      allow read: if isAdmin() || isOwner(uid);
+
+      // User can create own profile at signup only.
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.status in ['active', 'pending'];
+
+      // Owner can update limited self fields and cannot promote to admin or elevate status/role.
+      allow update: if isOwner(uid)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.email == resource.data.email;
+
+      // Admin can update user role/status (and other profile fields as needed).
+      allow update: if isAdmin();
+
+      // Deletion should be admin-only (typically soft-delete via status=deleted).
+      allow delete: if isAdmin();
+    }
+
+    // LAPTOPS
+    match /laptops/{laptopId} {
+      // Students/admins can read laptops.
+      allow read: if signedIn();
+
+      // Only admins can create/update/delete laptops.
+      allow create, update, delete: if isAdmin();
+    }
+
+    // CHECKOUTS
+    match /checkouts/{checkoutId} {
+      // Student can create checkout only for themselves.
+      allow create: if signedIn()
+        && request.resource.data.borrowerId == request.auth.uid
+        && request.resource.data.status == 'active';
+
+      // Students can read only their own checkouts; admins can read all.
+      allow read: if isAdmin() || (signedIn() && resource.data.borrowerId == request.auth.uid);
+
+      // Admins can update checkouts (e.g., overdue/returned/manual corrections).
+      allow update: if isAdmin();
+
+      // Optional: prevent direct deletes; keep history.
+      allow delete: if false;
+    }
+
+    // ACTIVITY LOGS
+    match /activityLogs/{logId} {
+      // Admins can read logs.
+      allow read: if isAdmin();
+
+      // Signed-in users can write logs; content should be validated in future hardening.
+      allow create: if signedIn();
+
+      // No updates/deletes to preserve audit trail.
+      allow update, delete: if false;
+    }
+
+    // Default deny for any other collections/documents not explicitly matched.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

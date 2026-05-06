@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Laptops | LaptopTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>document.documentElement.classList.add('auth-pending');</script>
+</head>
+<body>
+  <header class="header"><div class="container"><img src="assets/logo.svg" alt="LaptopTrack logo" height="32" /><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="profile.html">Profile</a><a href="admin.html">Admin</a><a href="login.html">Login</a><a href="register.html">Register</a></nav></div></header>
+  <main class="container">
+    <section class="card">
+      <h1>Manage Laptops</h1>
+      <p id="pageMessage" class="alert info"></p>
+      <form id="addLaptopForm" class="grid-controls">
+        <input id="formLaptopId" placeholder="Laptop ID" required />
+        <input id="formName" placeholder="Laptop Name" required />
+        <input id="formBrand" placeholder="Brand" required />
+        <input id="formModel" placeholder="Model" required />
+        <input id="formSerial" placeholder="Serial Number" required />
+        <input id="formCondition" placeholder="Condition" required />
+        <input id="formLocation" placeholder="Location" required />
+        <select id="formStatus"><option value="available">Available</option><option value="maintenance">Maintenance</option><option value="retired">Retired</option></select>
+        <button class="button secondary" type="submit">Add Laptop</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="grid-controls">
+        <input id="laptopSearch" placeholder="Search by name, ID, brand, model, serial" />
+        <select id="statusFilter"><option value="">All statuses</option><option value="available">Available</option><option value="borrowed">Borrowed</option><option value="overdue">Overdue</option><option value="maintenance">Maintenance</option><option value="retired">Retired</option></select>
+      </div>
+      <div id="laptopsLoading" class="loading"></div>
+      <div id="laptopsEmpty" class="empty-state" style="display:none;">No laptops match current filter.</div>
+      <div id="laptopsTable"></div>
+    </section>
+
+    <div id="editLaptopModal" class="modal">
+      <div class="modal-content">
+        <h3>Edit Laptop</h3>
+        <form id="editLaptopForm">
+          <input id="editName" placeholder="Laptop Name" required />
+          <input id="editBrand" placeholder="Brand" required />
+          <input id="editModel" placeholder="Model" required />
+          <input id="editSerial" placeholder="Serial Number" required />
+          <input id="editCondition" placeholder="Condition" required />
+          <input id="editLocation" placeholder="Location" required />
+          <select id="editStatus"><option value="available">Available</option><option value="maintenance">Maintenance</option><option value="retired">Retired</option><option value="borrowed">Borrowed</option><option value="overdue">Overdue</option></select>
+          <div class="flex gap-2 mt-4"><button class="button secondary" type="submit">Save Changes</button><button id="editCancelBtn" class="button" type="button">Cancel</button></div>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">LaptopTrack • WDD 330 Final Project</footer>
+  <script type="module" src="js/routeGuard.js"></script>
+  <script type="module" src="js/adminLaptops.js"></script>
+</body>
+</html>
