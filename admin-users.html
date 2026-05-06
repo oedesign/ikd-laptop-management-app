@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Users | LaptopTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>document.documentElement.classList.add('auth-pending');</script>
+</head>
+<body>
+  <header class="header"><div class="container"><img src="assets/logo.svg" alt="LaptopTrack logo" height="32" /><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="profile.html">Profile</a><a href="admin.html">Admin</a><a href="login.html">Login</a><a href="register.html">Register</a></nav></div></header>
+  <main class="container">
+    <section class="card">
+      <h1>Manage Users</h1>
+      <p class="alert info">Frontend-only account management controls app access but does not delete Firebase Auth accounts.</p>
+      <p id="pageMessage" class="alert info"></p>
+      <div class="grid-controls">
+        <input id="userSearch" placeholder="Search by name or email" />
+        <select id="roleFilter"><option value="">All roles</option><option value="student">Student</option><option value="admin">Admin</option></select>
+        <select id="statusFilter"><option value="">All statuses</option><option value="active">Active</option><option value="pending">Pending</option><option value="suspended">Suspended</option><option value="deleted">Deleted</option></select>
+      </div>
+      <div id="usersLoading" class="loading"></div>
+      <div id="usersEmpty" class="empty-state" style="display:none;">No users match the current filters.</div>
+      <div id="usersTable"></div>
+    </section>
+
+    <div id="userHistoryModal" class="modal"><div class="modal-content"><h3>User Checkout History</h3><div id="userHistoryContent" class="table-placeholder">Loading...</div><div class="mt-4"><button id="historyCloseBtn" class="button" type="button">Close</button></div></div></div>
+  </main>
+  <footer class="footer">LaptopTrack • WDD 330 Final Project</footer>
+  <script type="module" src="js/routeGuard.js"></script>
+  <script type="module" src="js/adminUsers.js"></script>
+</body>
+</html>

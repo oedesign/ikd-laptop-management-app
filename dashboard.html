@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | LaptopTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>document.documentElement.classList.add('auth-pending');</script>
+</head>
+<body>
+  <header class="header"><div class="container"><img src="assets/logo.svg" alt="LaptopTrack logo" height="32" /><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="profile.html">Profile</a><a href="admin.html">Admin</a><a href="login.html">Login</a><a href="register.html">Register</a></nav></div></header>
+  <main class="container">
+    <section class="card"><h1 id="welcomeMessage">Welcome!</h1><p class="mb-0">Manage your borrowing and explore available laptops.</p></section>
+    <section id="currentCheckout" class="card"></section>
+    <section class="card">
+      <div class="section-title-row"><h2>Browse Laptops</h2><p id="pageMessage" class="alert info mb-0"></p></div>
+      <div class="grid-controls">
+        <input id="laptopSearch" type="text" placeholder="Search name, ID, brand, model" />
+        <select id="statusFilter"><option value="">All statuses</option><option value="available">Available</option><option value="borrowed">Borrowed</option><option value="overdue">Overdue</option><option value="maintenance">Maintenance</option><option value="retired">Retired</option></select>
+      </div>
+      <div id="laptopLoading" class="loading"></div>
+      <div id="laptopEmpty" class="empty-state" style="display:none;">No laptops match your search/filter.</div>
+      <section id="laptopGrid" class="laptop-grid"></section>
+    </section>
+    <div id="borrowModal" class="modal"><div class="modal-content"><h3>Borrow Laptop</h3><p id="borrowLaptopName"></p><form id="borrowForm"><label for="borrowDuration">Borrow Duration</label><select id="borrowDuration" required><option value="2">2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select><div class="flex gap-2 mt-4"><button id="borrowConfirmBtn" class="button secondary" type="submit">Confirm Borrow</button><button id="borrowCancelBtn" class="button" type="button">Cancel</button></div></form></div></div>
+  </main>
+  <footer class="footer">LaptopTrack • WDD 330 Final Project</footer>
+  <script type="module" src="js/routeGuard.js"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/returns.js"></script>
+</body>
+</html>

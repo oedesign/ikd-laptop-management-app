@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Reports | LaptopTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>document.documentElement.classList.add('auth-pending');</script>
+</head>
+<body>
+  <header class="header"><div class="container"><img src="assets/logo.svg" alt="LaptopTrack logo" height="32" /><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="profile.html">Profile</a><a href="admin.html">Admin</a><a href="login.html">Login</a><a href="register.html">Register</a></nav></div></header>
+  <main class="container">
+    <section class="card flex-between">
+      <div><h1>Reports</h1><p class="mb-0">Checkout usage insights and overdue trends.</p></div>
+      <button id="printReportBtn" class="button" type="button">Print Report</button>
+    </section>
+
+    <section class="card">
+      <p id="pageMessage" class="alert info"></p>
+      <div class="grid-controls">
+        <input id="fromDate" type="date" />
+        <input id="toDate" type="date" />
+      </div>
+      <div id="reportsSummary" class="admin-summary"></div>
+    </section>
+
+    <section class="card"><h2>Laptop Usage</h2><div id="laptopUsageTable" class="table-placeholder">Loading...</div></section>
+    <section class="card"><h2>User Borrowing</h2><div id="userBorrowingTable" class="table-placeholder">Loading...</div></section>
+    <section class="card"><h2>Overdue Report</h2><div id="overdueReportTable" class="table-placeholder">Loading...</div></section>
+  </main>
+  <footer class="footer">LaptopTrack • WDD 330 Final Project</footer>
+  <script type="module" src="js/routeGuard.js"></script>
+  <script type="module" src="js/adminReports.js"></script>
+</body>
+</html>

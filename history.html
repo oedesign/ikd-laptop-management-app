@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History | LaptopTrack</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script>document.documentElement.classList.add('auth-pending');</script>
+</head>
+<body>
+  <header class="header"><div class="container"><img src="assets/logo.svg" alt="LaptopTrack logo" height="32" /><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="history.html">History</a><a href="profile.html">Profile</a><a href="admin.html">Admin</a><a href="login.html">Login</a><a href="register.html">Register</a></nav></div></header>
+  <main class="container">
+    <section class="card">
+      <h1>My Borrowing History</h1>
+      <p id="pageMessage" class="alert info"></p>
+      <div class="grid-controls">
+        <input id="historySearch" type="text" placeholder="Search laptop name or ID" />
+        <select id="historyStatusFilter"><option value="all">All statuses</option><option value="active">Active</option><option value="returned">Returned</option><option value="overdue">Overdue</option></select>
+      </div>
+      <div id="historyLoading" class="loading"></div>
+      <div id="historyEmpty" class="empty-state" style="display:none;">No borrowing history yet.</div>
+      <div id="historyTableWrap"></div>
+    </section>
+  </main>
+  <footer class="footer">LaptopTrack • WDD 330 Final Project</footer>
+  <script type="module" src="js/routeGuard.js"></script>
+  <script type="module" src="js/history.js"></script>
+</body>
+</html>
